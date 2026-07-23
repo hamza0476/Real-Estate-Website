@@ -32,7 +32,7 @@ export default async function AdminPage() {
         .order("created_at", { ascending: false }),
       supabase
         .from("testimonials")
-        .select("id, name, rating, review, createdAt:created_at")
+        .select("id, name, rating, review, approved, createdAt:created_at")
         .order("created_at", { ascending: false }),
     ]);
 

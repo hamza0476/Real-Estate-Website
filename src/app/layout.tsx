@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
-import LiveChat from "@/components/LiveChat";
+import SiteShell from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   title: "Elite Horizon Nexus Property Solutions | Building Connections. Creating Legacies.",
@@ -30,11 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="bg-brand-white text-brand-text antialiased">
         <LanguageProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <WhatsAppFloat />
-          <LiveChat />
+          <SiteShell>{children}</SiteShell>
         </LanguageProvider>
       </body>
     </html>
