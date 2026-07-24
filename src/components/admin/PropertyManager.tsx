@@ -100,33 +100,17 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
       });
 
     if (uploadError) {
-      if (uploadError.message?.includes("Bucket not found") || uploadError.message?.includes("not found")) {
-        const { error: createError } = await supabase.storage.createBucket("property-images", {
-          public: true,
-          fileSizeLimit: 5 * 1024 * 1024,
-          allowedMimeTypes: ["image/jpeg", "image/png", "image/webp", "image/gif"],
+      const msg = uploadError.message || "";
+      if (msg.includes("Bucket not found") || msg.includes("not found") || msg.includes("does not exist")) {
+        setMessage({
+          type: "error",
+          text: 'Storage bucket "property-images" not found. Please create it in Supabase Dashboard → Storage → New bucket → name it "property-images" → toggle Public ON.',
         });
-
-        if (createError) {
-          console.error("Failed to create bucket:", createError);
-          return null;
-        }
-
-        const { error: retryError } = await supabase.storage
-          .from("property-images")
-          .upload(filePath, file, {
-            contentType: file.type,
-            upsert: false,
-          });
-
-        if (retryError) {
-          console.error("Retry upload failed:", retryError);
-          return null;
-        }
       } else {
-        console.error("Upload failed:", uploadError);
-        return null;
+        setMessage({ type: "error", text: `Upload failed: ${msg}` });
       }
+      console.error("Upload error:", uploadError);
+      return null;
     }
 
     const { data: urlData } = supabase.storage
@@ -151,7 +135,6 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
         setUploading(false);
 
         if (!uploadedUrl) {
-          setMessage({ type: "error", text: "Failed to upload image. Make sure you are logged in and try again." });
           setLoading(false);
           return;
         }
