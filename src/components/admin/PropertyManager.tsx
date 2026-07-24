@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { createClient } from "@/lib/supabase/client";
 
 type Property = {
   id: number;
@@ -87,14 +88,52 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
   };
 
   const uploadImage = async (file: File): Promise<string | null> => {
-    const formData = new FormData();
-    formData.append("file", file);
+    const supabase = createClient();
+    const ext = file.name.split(".").pop() || "jpg";
+    const filePath = `properties/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
-    const res = await fetch("/api/upload", { method: "POST", body: formData });
-    if (!res.ok) return null;
+    const { error: uploadError } = await supabase.storage
+      .from("property-images")
+      .upload(filePath, file, {
+        contentType: file.type,
+        upsert: false,
+      });
 
-    const data = await res.json();
-    return data.url || null;
+    if (uploadError) {
+      if (uploadError.message?.includes("Bucket not found") || uploadError.message?.includes("not found")) {
+        const { error: createError } = await supabase.storage.createBucket("property-images", {
+          public: true,
+          fileSizeLimit: 5 * 1024 * 1024,
+          allowedMimeTypes: ["image/jpeg", "image/png", "image/webp", "image/gif"],
+        });
+
+        if (createError) {
+          console.error("Failed to create bucket:", createError);
+          return null;
+        }
+
+        const { error: retryError } = await supabase.storage
+          .from("property-images")
+          .upload(filePath, file, {
+            contentType: file.type,
+            upsert: false,
+          });
+
+        if (retryError) {
+          console.error("Retry upload failed:", retryError);
+          return null;
+        }
+      } else {
+        console.error("Upload failed:", uploadError);
+        return null;
+      }
+    }
+
+    const { data: urlData } = supabase.storage
+      .from("property-images")
+      .getPublicUrl(filePath);
+
+    return urlData.publicUrl;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -112,7 +151,7 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
         setUploading(false);
 
         if (!uploadedUrl) {
-          setMessage({ type: "error", text: "Failed to upload image. Please try again." });
+          setMessage({ type: "error", text: "Failed to upload image. Make sure you are logged in and try again." });
           setLoading(false);
           return;
         }
