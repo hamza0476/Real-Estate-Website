@@ -1,8 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const { email, password } = await request.json();
 
   if (!email || !password) {
@@ -12,8 +11,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const cookieStore = await cookies();
-  const response = NextResponse.json({ success: true });
+  let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -21,17 +19,15 @@ export async function POST(request: Request) {
     {
       cookies: {
         getAll() {
-          return cookieStore.getAll();
+          return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value)
+          );
+          supabaseResponse = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, {
-              ...options,
-              secure: process.env.NODE_ENV === "production",
-              httpOnly: true,
-              sameSite: "lax",
-              path: "/",
-            })
+            supabaseResponse.cookies.set(name, value, options)
           );
         },
       },
@@ -47,5 +43,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
-  return response;
+  return supabaseResponse;
 }
