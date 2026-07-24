@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Logo from "@/components/Logo";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
@@ -39,8 +40,8 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
       <div className="w-full max-w-sm bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
         <div className="text-center mb-8">
-          <div className="w-12 h-12 bg-brand-gold rounded-lg flex items-center justify-center mx-auto mb-4">
-            <span className="text-brand-green-dark font-bold text-lg">EHN</span>
+          <div className="flex justify-center mb-4">
+            <Logo size="large" />
           </div>
           <h1 className="text-xl font-bold text-gray-800">Admin Login</h1>
           <p className="text-gray-500 text-sm mt-1">Sign in to manage the website</p>

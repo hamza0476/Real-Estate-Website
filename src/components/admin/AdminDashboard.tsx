@@ -8,6 +8,7 @@ import PropertyManager from "./PropertyManager";
 import MessagesPanel from "./MessagesPanel";
 import AppointmentsPanel from "./AppointmentsPanel";
 import ReviewsPanel from "./ReviewsPanel";
+import Logo from "../Logo";
 
 type Property = {
   id: number;
@@ -138,9 +139,7 @@ export default function AdminDashboard({
       <div className="bg-brand-green-dark text-white py-3 px-6 sticky top-0 z-50 shadow-md">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-brand-gold rounded-lg flex items-center justify-center">
-              <span className="text-brand-green-dark font-bold text-sm">EHN</span>
-            </div>
+            <Logo size="small" />
             <div>
               <h1 className="font-bold text-base">Admin Dashboard</h1>
               <div className="flex items-center gap-1.5 text-xs text-white/60">

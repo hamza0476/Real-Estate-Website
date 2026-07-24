@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 import QRCodeWidget from "./QRCodeWidget";
+import Logo from "./Logo";
 
 const quickLinks = [
   { href: "/", key: "home" },
@@ -30,9 +31,7 @@ export default function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-brand-gold rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl font-heading">EHN</span>
-              </div>
+              <Logo size="small" />
               <div>
                 <div className="font-bold text-base leading-tight">{t("companyName")}</div>
                 <div className="text-brand-gold-light text-sm">{t("propertySolutions")}</div>

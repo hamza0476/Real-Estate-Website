@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
+import Logo from "./Logo";
 
 const navLinks = [
   { href: "/", key: "home" },
@@ -25,10 +26,8 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-[72px]">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 shrink-0 transition-fast">
-            <div className="w-10 h-10 lg:w-11 lg:h-11 bg-brand-gold rounded-lg flex items-center justify-center">
-              <span className="text-brand-green-dark font-bold text-lg font-heading">EHN</span>
-            </div>
+          <Link href="/" className="flex items-center gap-2 shrink-0 transition-fast">
+            <Logo size="small" />
             <div className="hidden sm:block">
               <div className="text-white font-semibold text-sm lg:text-base leading-tight">Elite Horizon Nexus</div>
               <div className="text-brand-gold-light text-xs">Property Solutions</div>
