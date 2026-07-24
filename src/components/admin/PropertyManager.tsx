@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 type Property = {
   id: number;
@@ -39,7 +39,10 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
   const [searchQuery, setSearchQuery] = useState("");
   const [formData, setFormData] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const filteredProperties = properties.filter(p =>
     p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -50,6 +53,8 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
     setFormData(emptyForm);
     setEditingId(null);
     setShowForm(false);
+    setImagePreview(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const handleEdit = (property: Property) => {
@@ -63,8 +68,33 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
       featured: property.featured,
       propertyType: property.propertyType,
     });
+    setImagePreview(property.imageUrl || null);
     setEditingId(property.id);
     setShowForm(true);
+  };
+
+  const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage({ type: "error", text: "Image must be smaller than 5MB." });
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(file);
+    setImagePreview(previewUrl);
+  };
+
+  const uploadImage = async (file: File): Promise<string | null> => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetch("/api/upload", { method: "POST", body: formData });
+    if (!res.ok) return null;
+
+    const data = await res.json();
+    return data.url || null;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -73,22 +103,45 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
     setMessage(null);
 
     try {
+      let imageUrl = formData.imageUrl;
+
+      const fileInput = fileInputRef.current;
+      if (fileInput?.files?.[0]) {
+        setUploading(true);
+        const uploadedUrl = await uploadImage(fileInput.files[0]);
+        setUploading(false);
+
+        if (!uploadedUrl) {
+          setMessage({ type: "error", text: "Failed to upload image. Please try again." });
+          setLoading(false);
+          return;
+        }
+        imageUrl = uploadedUrl;
+      }
+
+      if (!imageUrl) {
+        setMessage({ type: "error", text: "Please upload a property image." });
+        setLoading(false);
+        return;
+      }
+
+      const payload = { ...formData, imageUrl };
       const url = editingId ? `/api/admin/properties/${editingId}` : "/api/admin/properties";
       const method = editingId ? "PUT" : "POST";
 
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       if (res.ok) {
-        const data = await res.json();
         if (editingId) {
-          setProperties(properties.map(p => p.id === editingId ? { ...p, ...formData } : p));
+          setProperties(properties.map(p => p.id === editingId ? { ...p, ...payload } : p));
           setMessage({ type: "success", text: "Property updated successfully!" });
         } else {
-          setProperties([{ ...formData, id: data.id, createdAt: new Date().toISOString() }, ...properties]);
+          const data = await res.json();
+          setProperties([{ ...payload, id: data.id, createdAt: new Date().toISOString() }, ...properties]);
           setMessage({ type: "success", text: "Property added successfully!" });
         }
         resetForm();
@@ -99,6 +152,7 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
       setMessage({ type: "error", text: "An error occurred. Please try again." });
     } finally {
       setLoading(false);
+      setUploading(false);
     }
   };
 
@@ -228,15 +282,49 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Image URL *</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Property Image *</label>
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-brand-green transition-colors"
+              >
+                {imagePreview ? (
+                  <div className="relative inline-block">
+                    <img
+                      src={imagePreview}
+                      alt="Preview"
+                      className="max-h-48 rounded-lg object-cover mx-auto"
+                    />
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setImagePreview(null);
+                        setFormData({ ...formData, imageUrl: "" });
+                        if (fileInputRef.current) fileInputRef.current.value = "";
+                      }}
+                      className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="text-4xl mb-2">📷</div>
+                    <p className="text-gray-500 text-sm font-medium">Click to upload an image</p>
+                    <p className="text-gray-400 text-xs mt-1">JPEG, PNG, WebP or GIF (max 5MB)</p>
+                  </div>
+                )}
+              </div>
               <input
-                type="url"
-                required
-                value={formData.imageUrl}
-                onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:border-brand-green outline-none text-sm"
-                placeholder="https://example.com/image.jpg"
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                onChange={handleImageSelect}
+                className="hidden"
               />
+              {editingId && !imagePreview && (
+                <p className="text-gray-400 text-xs mt-1">Leave empty to keep the current image</p>
+              )}
             </div>
 
             <div>
@@ -268,7 +356,7 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
                 disabled={loading}
                 className="bg-brand-green hover:bg-brand-green-dark text-white px-6 py-2.5 rounded-lg font-semibold text-sm transition-all disabled:opacity-50"
               >
-                {loading ? "Saving..." : (editingId ? "Update Property" : "Add Property")}
+                {loading ? (uploading ? "Uploading image..." : "Saving...") : (editingId ? "Update Property" : "Add Property")}
               </button>
               <button
                 type="button"

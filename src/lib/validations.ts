@@ -6,7 +6,7 @@ export const propertySchema = z.object({
   size: z.string().min(1, "Size is required").max(100),
   price: z.string().min(1, "Price is required").max(100),
   description: z.string().min(1, "Description is required"),
-  imageUrl: z.string().url("Image URL must be valid").min(1, "Image URL is required"),
+  imageUrl: z.string().min(1, "Image is required"),
   featured: z.boolean().optional().default(false),
   propertyType: z.string().max(50).optional().default("residential"),
 });

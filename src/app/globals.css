@@ -186,6 +186,70 @@ img {
   content-visibility: auto;
 }
 
+/* ============================================
+   3D / GLASS UTILITY CLASSES
+   ============================================ */
+
+/* Card with subtle lift and depth on hover */
+.card-3d {
+  background: var(--color-brand-white);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-3d:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Dark overlay badge (price, etc.) */
+.glass-dark {
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+/* WhatsApp green badge */
+.glass-whatsapp {
+  background: #25d366;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.glass-whatsapp:hover {
+  background: #1fb855;
+  transform: scale(1.02);
+}
+
+/* Gold badge */
+.glass-gold {
+  background: var(--color-brand-gold);
+  color: var(--color-brand-green-dark);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.glass-gold:hover {
+  background: var(--color-brand-gold-dark);
+  transform: scale(1.02);
+}
+
+/* Button with subtle 3D depth */
+.btn-3d {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-3d:hover {
+  transform: translateY(-1px);
+}
+.btn-3d:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Depth shadow */
+.shadow-3d {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.shadow-3d:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
 /* Reduce motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
