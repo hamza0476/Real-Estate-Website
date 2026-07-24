@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 type Property = {
@@ -34,14 +34,53 @@ const emptyForm = {
   propertyType: "residential",
 };
 
+function resizeImage(file: File): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const MAX_WIDTH = 1200;
+      const MAX_HEIGHT = 900;
+      let { width, height } = img;
+
+      if (width > MAX_WIDTH) {
+        height = (height * MAX_WIDTH) / width;
+        width = MAX_WIDTH;
+      }
+      if (height > MAX_HEIGHT) {
+        width = (width * MAX_HEIGHT) / height;
+        height = MAX_HEIGHT;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Canvas toBlob failed"));
+        },
+        "image/jpeg",
+        0.8
+      );
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
 export default function PropertyManager({ properties, setProperties }: PropertyManagerProps) {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [formData, setFormData] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [uploadStatus, setUploadStatus] = useState<"idle" | "uploading" | "done" | "error">("idle");
+  const [uploadedUrl, setUploadedUrl] = useState<string | null>(null);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -55,6 +94,8 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
     setEditingId(null);
     setShowForm(false);
     setImagePreview(null);
+    setUploadedUrl(null);
+    setUploadStatus("idle");
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
@@ -70,9 +111,54 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
       propertyType: property.propertyType,
     });
     setImagePreview(property.imageUrl || null);
+    setUploadedUrl(property.imageUrl || null);
+    setUploadStatus(property.imageUrl ? "done" : "idle");
     setEditingId(property.id);
     setShowForm(true);
   };
+
+  const doUpload = useCallback(async (file: File) => {
+    setUploadStatus("uploading");
+    setUploadedUrl(null);
+
+    try {
+      const resized = await resizeImage(file);
+      const supabase = createClient();
+      const ext = "jpg";
+      const filePath = `properties/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+      const { error } = await supabase.storage
+        .from("property-images")
+        .upload(filePath, resized, {
+          contentType: "image/jpeg",
+          upsert: false,
+        });
+
+      if (error) {
+        const msg = error.message || "";
+        if (msg.includes("Bucket not found") || msg.includes("not found") || msg.includes("does not exist")) {
+          setMessage({
+            type: "error",
+            text: 'Storage bucket "property-images" not found. Create it in Supabase Dashboard → Storage.',
+          });
+        } else {
+          setMessage({ type: "error", text: `Upload failed: ${msg}` });
+        }
+        setUploadStatus("error");
+        return;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from("property-images")
+        .getPublicUrl(filePath);
+
+      setUploadedUrl(urlData.publicUrl);
+      setUploadStatus("done");
+    } catch {
+      setMessage({ type: "error", text: "Image processing failed." });
+      setUploadStatus("error");
+    }
+  }, []);
 
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -83,41 +169,9 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
       return;
     }
 
-    const previewUrl = URL.createObjectURL(file);
-    setImagePreview(previewUrl);
-  };
-
-  const uploadImage = async (file: File): Promise<string | null> => {
-    const supabase = createClient();
-    const ext = file.name.split(".").pop() || "jpg";
-    const filePath = `properties/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from("property-images")
-      .upload(filePath, file, {
-        contentType: file.type,
-        upsert: false,
-      });
-
-    if (uploadError) {
-      const msg = uploadError.message || "";
-      if (msg.includes("Bucket not found") || msg.includes("not found") || msg.includes("does not exist")) {
-        setMessage({
-          type: "error",
-          text: 'Storage bucket "property-images" not found. Please create it in Supabase Dashboard → Storage → New bucket → name it "property-images" → toggle Public ON.',
-        });
-      } else {
-        setMessage({ type: "error", text: `Upload failed: ${msg}` });
-      }
-      console.error("Upload error:", uploadError);
-      return null;
-    }
-
-    const { data: urlData } = supabase.storage
-      .from("property-images")
-      .getPublicUrl(filePath);
-
-    return urlData.publicUrl;
+    setMessage(null);
+    setImagePreview(URL.createObjectURL(file));
+    doUpload(file);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -126,20 +180,13 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
     setMessage(null);
 
     try {
-      let imageUrl = formData.imageUrl;
-
-      const fileInput = fileInputRef.current;
-      if (fileInput?.files?.[0]) {
-        setUploading(true);
-        const uploadedUrl = await uploadImage(fileInput.files[0]);
-        setUploading(false);
-
-        if (!uploadedUrl) {
-          setLoading(false);
-          return;
-        }
-        imageUrl = uploadedUrl;
+      if (uploadStatus === "uploading") {
+        setMessage({ type: "error", text: "Please wait for the image to finish uploading." });
+        setLoading(false);
+        return;
       }
+
+      const imageUrl = uploadedUrl || formData.imageUrl;
 
       if (!imageUrl) {
         setMessage({ type: "error", text: "Please upload a property image." });
@@ -174,7 +221,6 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
       setMessage({ type: "error", text: "An error occurred. Please try again." });
     } finally {
       setLoading(false);
-      setUploading(false);
     }
   };
 
@@ -316,11 +362,27 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
                       alt="Preview"
                       className="max-h-48 rounded-lg object-cover mx-auto"
                     />
+                    {uploadStatus === "uploading" && (
+                      <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center">
+                        <div className="flex items-center gap-2 text-white text-sm font-medium">
+                          <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                          </svg>
+                          Uploading...
+                        </div>
+                      </div>
+                    )}
+                    {uploadStatus === "done" && (
+                      <div className="absolute top-2 left-2 bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">✓</div>
+                    )}
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         setImagePreview(null);
+                        setUploadedUrl(null);
+                        setUploadStatus("idle");
                         setFormData({ ...formData, imageUrl: "" });
                         if (fileInputRef.current) fileInputRef.current.value = "";
                       }}
@@ -375,10 +437,10 @@ export default function PropertyManager({ properties, setProperties }: PropertyM
             <div className="flex gap-3 pt-2">
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || uploadStatus === "uploading"}
                 className="bg-brand-green hover:bg-brand-green-dark text-white px-6 py-2.5 rounded-lg font-semibold text-sm transition-all disabled:opacity-50"
               >
-                {loading ? (uploading ? "Uploading image..." : "Saving...") : (editingId ? "Update Property" : "Add Property")}
+                {loading ? "Saving..." : uploadStatus === "uploading" ? "Uploading image..." : (editingId ? "Update Property" : "Add Property")}
               </button>
               <button
                 type="button"
