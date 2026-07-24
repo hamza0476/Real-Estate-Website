@@ -89,6 +89,16 @@ const translations: Translations = {
   secureConnection: { en: "Secure Connection", ur: "محفوظ کنکشن" },
   liveChat: { en: "Live Chat", ur: "لائیو چیٹ" },
   scanQR: { en: "Scan QR Code", ur: "QR کوڈ اسکین کریں" },
+  
+  // Reviews
+  writeReview: { en: "Write a Review", ur: "ریویو لکھیں" },
+  yourName: { en: "Your Name", ur: "آپ کا نام" },
+  yourReview: { en: "Your Review", ur: "آپ کا ریویو" },
+  submitReview: { en: "Submit Review", ur: "ریویو جمع کریں" },
+  reviewSubmitted: { en: "Review submitted! It will appear after admin approval.", ur: "ریویو جمع ہو گیا! یہ ایڈمن کی منظوری کے بعد نظر آئے گا۔" },
+  reviewFailed: { en: "Failed to submit review. Please try again.", ur: "ریویو جمع نہیں ہو سکا۔ دوبارہ کوشش کریں۔" },
+  rating: { en: "Rating", ur: "درجہ بندی" },
+  testimonials: { en: "Testimonials", ur: "گواہیاں" },
 };
 
 type LanguageContextType = {
