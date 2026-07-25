@@ -12,10 +12,10 @@ export const dynamic = "force-dynamic";
 const fallbackFiles = [
   { id: 1, title: "5 Marla Residential", size: "5 Marla", category: "Residential", status: "available", description: "Prime residential file in DHA. Excellent investment opportunity with high returns expected. Possession available in developing phases.", phase: "Phase 10" },
   { id: 2, title: "10 Marla Residential", size: "10 Marla", category: "Residential", status: "available", description: "Spacious 10 Marla residential file in DHA. Prime location with development underway and strong appreciation potential.", phase: "Phase 10" },
-  { id: 3, title: "1 Kanal Residential", size: "1 Kanal", category: "Residential", status: "available", description: "Premium 1 Kanal residential file in DHA. High-end investment with excellent location and future growth.", phase: "Phase 9" },
-  { id: 4, title: "2 Kanal Residential", size: "2 Kanal", category: "Residential", status: "available", description: "Grand 2 Kanal residential file in DHA. Ultra-premium investment for serious investors seeking maximum returns.", phase: "Phase 9" },
+  { id: 3, title: "1 Kanal Residential", size: "1 Kanal", category: "Residential", status: "available", description: "Premium 1 Kanal residential file in DHA. High-end investment with excellent location and future growth.", phase: "Phase 10" },
+  { id: 4, title: "2 Kanal Residential", size: "2 Kanal", category: "Residential", status: "available", description: "Grand 2 Kanal residential file in DHA. Ultra-premium investment for serious investors seeking maximum returns.", phase: "Phase 10" },
   { id: 5, title: "4 Marla Commercial", size: "4 Marla", category: "Commercial", status: "available", description: "High-value commercial file in DHA. Prime commercial opportunity with excellent rental income potential.", phase: "Phase 10" },
-  { id: 6, title: "8 Marla Commercial", size: "8 Marla", category: "Commercial", status: "available", description: "Premium 8 Marla commercial file in DHA. Prime commercial plot in developing sector with maximum visibility.", phase: "Phase 9" },
+  { id: 6, title: "8 Marla Commercial", size: "8 Marla", category: "Commercial", status: "available", description: "Premium 8 Marla commercial file in DHA. Prime commercial plot in developing sector with maximum visibility.", phase: "Phase 10" },
 ];
 
 export default async function DHAFilesPage() {

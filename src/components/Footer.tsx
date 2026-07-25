@@ -43,13 +43,6 @@ export default function Footer() {
             <p className="text-brand-gold text-sm font-semibold mb-4">
               {t("buy")} | {t("sell")} | {t("rent")} | {t("construction")} | {t("legalAdvisory")}
             </p>
-            {/* SSL Badge */}
-            <div className="flex items-center gap-2 text-green-400 text-sm bg-white/10 px-3 py-2 rounded-lg inline-flex">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-              </svg>
-              <span>{t("secureConnection")} • SSL Encrypted</span>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -110,22 +103,15 @@ export default function Footer() {
         <div className="mt-10 pt-8 border-t border-white/10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex gap-3">
-              {[
-                { label: "Facebook", icon: "f", color: "hover:bg-blue-600" },
-                { label: "Instagram", icon: "📷", color: "hover:bg-pink-600" },
-                { label: "TikTok", icon: "🎵", color: "hover:bg-gray-800" },
-                { label: "LinkedIn", icon: "in", color: "hover:bg-blue-700" },
-                { label: "YouTube", icon: "▶", color: "hover:bg-red-600" },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href="#"
-                  aria-label={social.label}
-                  className={`w-10 h-10 bg-white/10 ${social.color} rounded-full flex items-center justify-center text-sm transition-fast border border-white/10`}
-                >
-                  {social.icon}
-                </a>
-              ))}
+              <a
+                href="https://www.facebook.com/profile.php?id=61591953155721&mibextid=wwXIfr&rdid=OGrF0LF3og2zHnPt&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1LwAL6TkHL%2F%3Fmibextid%3DwwXIfr#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="w-10 h-10 bg-white/10 hover:bg-blue-600 rounded-full flex items-center justify-center text-sm transition-fast border border-white/10"
+              >
+                f
+              </a>
             </div>
             <Link href="/appointment" className="btn-gold text-brand-green-dark px-6 py-2.5 rounded-full font-semibold text-sm">
               {t("bookAppointment")}
@@ -136,12 +122,9 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10 bg-black/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-white/50 text-xs text-center sm:text-left">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+          <p className="text-white/50 text-xs text-center">
             {t("copyright")}
-          </p>
-          <p className="text-white/50 text-xs flex items-center gap-1">
-            <span className="text-green-400">🔒</span> Secured with SSL
           </p>
         </div>
       </div>

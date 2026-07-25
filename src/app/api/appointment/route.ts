@@ -1,7 +1,25 @@
 import { createClient } from "@/lib/supabase/server";
 import { appointmentSchema } from "@/lib/validations";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+function getClientIp(request: Request): string {
+  const xff = request.headers.get("x-forwarded-for");
+  const xreal = request.headers.get("x-real-ip");
+  if (xff) return xff.split(",")[0].trim();
+  if (xreal) return xreal.trim();
+  return "unknown";
+}
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const { allowed, retryAfter } = checkRateLimit(`appointment:${ip}`);
+  if (!allowed) {
+    return Response.json(
+      { error: `Too many requests. Try again in ${Math.ceil(retryAfter / 60)} minutes.` },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = await request.json();
     const parsed = appointmentSchema.safeParse(body);

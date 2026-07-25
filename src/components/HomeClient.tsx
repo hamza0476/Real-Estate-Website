@@ -203,9 +203,9 @@ export default function HomeClient({ services, whyChooseUs, featuredProperties, 
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               {[
-                { icon: "500+", label: language === "ur" ? "پراپرٹیز فروخت" : "Properties Sold" },
-                { icon: "1000+", label: language === "ur" ? "خوش کلائنٹس" : "Happy Clients" },
-                { icon: "15+", label: language === "ur" ? "سال کا تجربہ" : "Years Experience" },
+                { icon: "250+", label: language === "ur" ? "پراپرٹیز فروخت" : "Properties Sold" },
+                { icon: "500+", label: language === "ur" ? "خوش کلائنٹس" : "Happy Clients" },
+                { icon: "10+", label: language === "ur" ? "سال کا تجربہ" : "Years Experience" },
               ].map((stat) => (
                 <div key={stat.label} className="card-3d rounded-xl px-8 py-5 text-center min-w-[140px]">
                   <div className="text-2xl font-bold text-brand-green font-heading">{stat.icon}</div>
@@ -232,14 +232,14 @@ export default function HomeClient({ services, whyChooseUs, featuredProperties, 
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service) => (
-              <div key={service.title} className="card-3d rounded-2xl p-8 group hover:bg-brand-green transition-all duration-300">
-                <div className="w-14 h-14 rounded-2xl bg-brand-green/10 flex items-center justify-center text-brand-green mb-5 group-hover:bg-white/20 group-hover:text-white transition-all duration-300">
+              <div key={service.title} className="card-3d rounded-2xl p-8 group">
+                <div className="w-14 h-14 rounded-2xl bg-brand-green/10 flex items-center justify-center text-brand-green mb-5 group-hover:scale-110 transition-all duration-300">
                   {serviceIcons[service.title] || <span className="text-2xl">{service.icon}</span>}
                 </div>
-                <h3 className="text-xl font-bold text-brand-green mb-3 font-heading group-hover:text-white transition-colors duration-300">
+                <h3 className="text-xl font-bold text-brand-green mb-3 font-heading group-hover:text-brand-gold transition-colors duration-300">
                   {language === "ur" ? service.titleUr : service.title}
                 </h3>
-                <p className="text-brand-text-light text-sm leading-relaxed group-hover:text-white/80 transition-colors duration-300">
+                <p className="text-brand-text-light text-sm leading-relaxed">
                   {language === "ur" ? service.descUr : service.desc}
                 </p>
               </div>
@@ -256,8 +256,144 @@ export default function HomeClient({ services, whyChooseUs, featuredProperties, 
         </div>
       </section>
 
+      {/* Areas We Serve */}
+      <section className="py-24 bg-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-gold/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-brand-green/5 rounded-full translate-y-1/2 -translate-x-1/2" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="text-center mb-16">
+            <span className="text-brand-gold font-semibold text-sm uppercase tracking-wider">
+              {language === "ur" ? "ہمارے علاقے" : "Our Locations"}
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-green font-heading mt-3 mb-4">
+              {language === "ur" ? "ہم جہاں خدمات فراہم کرتے ہیں" : "Areas We Serve"}
+            </h2>
+            <p className="text-brand-text-light max-w-2xl mx-auto">
+              {language === "ur" ? "لاہور بھر میں جائیدادوں کی خرید و فروخت اور کرایے کی خدمات" : "Buy, sell, and rent properties across Lahore's top localities"}
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            {/* Left — Areas */}
+            <div className="card-3d rounded-2xl p-8 sm:p-10">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 bg-brand-green/10 rounded-2xl flex items-center justify-center">
+                  <svg className="w-6 h-6 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-brand-green font-heading">
+                    {language === "ur" ? " محلے" : "Localities"}
+                  </h3>
+                  <p className="text-brand-text-light text-sm">
+                    {language === "ur" ? "11 اہم علاقوں میں دستیاب" : "Available in 11 key areas"}
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {[
+                  { name: "Valencia Town", emoji: "🏘️" },
+                  { name: "Wapda Town", emoji: "🏗️" },
+                  { name: "Tariq Garden", emoji: "🌿" },
+                  { name: "NFC", emoji: "🏛️" },
+                  { name: "Johar Town", emoji: "🌆" },
+                  { name: "UET", emoji: "🎓" },
+                  { name: "Audit & Accounts", emoji: "📊" },
+                  { name: "Muhafiz Town", emoji: "🛡️" },
+                  { name: "Nasheman Iqbal", emoji: "🕌" },
+                  { name: "Engineer Town", emoji: "⚙️" },
+                  { name: "DHA Rahbar", emoji: "🌟" },
+                ].map((area) => (
+                  <Link
+                    key={area.name}
+                    href={`/properties?area=${area.name.toLowerCase().replace(/\s+/g, "").replace(/&/g, "")}`}
+                    className="group/area bg-brand-green/5 hover:bg-brand-green border border-brand-green/10 hover:border-brand-green rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 hover:shadow-3d"
+                  >
+                    <div className="text-xl mb-1">{area.emoji}</div>
+                    <div className="text-xs font-semibold text-brand-green group-hover/area:text-white transition-colors duration-200 leading-tight">
+                      {area.name}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Right — Services */}
+            <div>
+              <h3 className="text-2xl font-bold text-brand-green font-heading mb-6">
+                {language === "ur" ? "ہماری خدمات" : "What We Offer"}
+              </h3>
+              <div className="space-y-4">
+                {[
+                  {
+                    icon: (
+                      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                      </svg>
+                    ),
+                    title: language === "ur" ? "پراپرٹی فروخت" : "Sell Property",
+                    desc: language === "ur" ? "اپنی پراپرٹی کو بہترین قیمت پر فروخت کریں" : "Get the best price for your property",
+                    color: "bg-blue-50 text-blue-600 border-blue-100",
+                  },
+                  {
+                    icon: (
+                      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+                      </svg>
+                    ),
+                    title: language === "ur" ? "پراپرٹی خریداری" : "Purchase Property",
+                    desc: language === "ur" ? "اپنے خوابوں کی پراپرٹی تلاش کریں" : "Find your dream property in prime locations",
+                    color: "bg-emerald-50 text-emerald-600 border-emerald-100",
+                  },
+                  {
+                    icon: (
+                      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L12 12.75 6.429 9.75m11.142 0l4.179 2.25-9.75 5.25-9.75-5.25 4.179-2.25" />
+                      </svg>
+                    ),
+                    title: language === "ur" ? "کرایے پر" : "Rent Property",
+                    desc: language === "ur" ? "کرایے پر گھر یا دکان تلاش کریں" : "Find houses or shops for rent easily",
+                    color: "bg-violet-50 text-violet-600 border-violet-100",
+                  },
+                  {
+                    icon: (
+                      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17l-5.1-5.1m5.1 5.1L17.25 9m-5.83 6.17l-5.1-5.1m5.1 5.1L17.25 9m-5.83 6.17l5.1-5.1" />
+                      </svg>
+                    ),
+                    title: language === "ur" ? "تعمیرات" : "Construction",
+                    desc: language === "ur" ? "گھر کی تعمیر یا رینویشن کریں" : "Build or renovate your home with experts",
+                    color: "bg-amber-50 text-amber-600 border-amber-100",
+                  },
+                ].map((service) => (
+                  <div key={service.title} className={`flex items-center gap-4 ${service.color} border rounded-xl p-5 hover:scale-[1.02] transition-all duration-200 hover:shadow-3d`}>
+                    <div className="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center flex-shrink-0">
+                      {service.icon}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm">{service.title}</h4>
+                      <p className="text-xs opacity-75 mt-0.5">{service.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6">
+                <Link href="/properties" className="bg-brand-green hover:bg-brand-green-dark text-white px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2 btn-3d shadow-3d transition-all text-sm w-full justify-center">
+                  {language === "ur" ? "تمام پراپرٹیز دیکھیں" : "Browse All Properties"}
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Properties */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-brand-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-brand-gold font-semibold text-sm uppercase tracking-wider">{t("featured")}</span>
@@ -269,7 +405,18 @@ export default function HomeClient({ services, whyChooseUs, featuredProperties, 
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProperties.map((property) => (
+            {featuredProperties.length === 0 ? (
+              <div className="col-span-full text-center py-12">
+                <div className="w-16 h-16 bg-brand-green/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                  </svg>
+                </div>
+                <p className="text-brand-text-light">
+                  {language === "ur" ? "ابھی تک کوئی پراپرٹی شامل نہیں کی گئی" : "No properties listed yet"}
+                </p>
+              </div>
+            ) : featuredProperties.map((property) => (
               <div key={property.id} className="card-3d rounded-2xl overflow-hidden group">
                 <div className="relative h-60 overflow-hidden">
                   <img

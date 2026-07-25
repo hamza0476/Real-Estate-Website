@@ -29,22 +29,45 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isAdminRoute = request.nextUrl.pathname.startsWith("/admin");
-  const isLoginRoute = request.nextUrl.pathname === "/admin/login";
-  const isAdminApiRoute = request.nextUrl.pathname.startsWith("/api/admin");
+  const pathname = request.nextUrl.pathname;
+  const isAdminRoute = pathname.startsWith("/admin");
+  const isLoginRoute = pathname === "/admin/login";
+  const isAdminApiRoute = pathname.startsWith("/api/admin");
 
-  // Protect /admin pages (except the login page itself)
-  if (isAdminRoute && !isLoginRoute && !user) {
-    const loginUrl = new URL("/admin/login", request.url);
-    return NextResponse.redirect(loginUrl);
+  // Block direct access to admin if no session
+  if ((isAdminRoute && !isLoginRoute) || isAdminApiRoute) {
+    if (!user) {
+      if (isAdminApiRoute) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
+      const loginUrl = new URL("/admin/login", request.url);
+      return NextResponse.redirect(loginUrl);
+    }
+
+    // Session validation — refresh if needed
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session && session.expires_at) {
+      const expiresAt = new Date(session.expires_at * 1000);
+      const now = new Date();
+      const timeLeft = expiresAt.getTime() - now.getTime();
+
+      // If session expires in less than 5 minutes, refresh it
+      if (timeLeft > 0 && timeLeft < 5 * 60 * 1000) {
+        await supabase.auth.refreshSession();
+      }
+
+      // If session already expired, force logout
+      if (timeLeft <= 0) {
+        await supabase.auth.signOut();
+        if (isAdminApiRoute) {
+          return NextResponse.json({ error: "Session expired" }, { status: 401 });
+        }
+        return NextResponse.redirect(new URL("/admin/login", request.url));
+      }
+    }
   }
 
-  // Protect /api/admin/* routes
-  if (isAdminApiRoute && !user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  // If already logged in and visiting the login page, send to dashboard
+  // Redirect logged-in users away from login page
   if (isLoginRoute && user) {
     return NextResponse.redirect(new URL("/admin", request.url));
   }

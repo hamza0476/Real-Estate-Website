@@ -21,7 +21,7 @@ const services = [
       "Best market rates guaranteed",
       "Complete documentation support",
     ],
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    image: "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&q=80",
     color: "from-emerald-600 to-teal-700",
   },
   {
@@ -36,7 +36,7 @@ const services = [
       "Market-competitive pricing strategy",
       "Quick and hassle-free transactions",
     ],
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80",
+    image: "https://images.pexels.com/photos/7031600/pexels-photo-7031600.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&q=80",
     color: "from-blue-600 to-indigo-700",
   },
   {
@@ -51,7 +51,7 @@ const services = [
       "Property management services",
       "Rent collection and maintenance support",
     ],
-    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80",
+    image: "https://images.pexels.com/photos/164338/pexels-photo-164338.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&q=80",
     color: "from-violet-600 to-purple-700",
   },
   {
@@ -66,7 +66,7 @@ const services = [
       "Renovation and remodeling",
       "Quality materials and expert labor",
     ],
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
+    image: "https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&q=80",
     color: "from-amber-600 to-orange-700",
   },
   {
@@ -81,7 +81,7 @@ const services = [
       "Property registration support",
       "Government liaison services",
     ],
-    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80",
+    image: "https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&q=80",
     color: "from-slate-600 to-gray-700",
   },
   {
@@ -96,16 +96,16 @@ const services = [
       "DHA file investment guidance",
       "Commercial investment opportunities",
     ],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+    image: "https://images.pexels.com/photos/264507/pexels-photo-264507.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&q=80",
     color: "from-emerald-700 to-green-800",
   },
 ];
 
 const stats = [
-  { number: "500+", label: "Properties Sold" },
-  { number: "1000+", label: "Happy Clients" },
-  { number: "15+", label: "Years Experience" },
-  { number: "50+", label: "Projects Completed" },
+  { number: "250+", label: "Properties Sold" },
+  { number: "500+", label: "Happy Clients" },
+  { number: "10+", label: "Years Experience" },
+  { number: "25+", label: "Projects Completed" },
 ];
 
 export default function ServicesPage() {

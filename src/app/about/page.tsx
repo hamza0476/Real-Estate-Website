@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FounderPhoto from "@/components/FounderPhoto";
 
 export const metadata: Metadata = {
   title: "About Us | EHN Property Solutions",
@@ -11,13 +12,6 @@ const values = [
   { icon: "🤝", title: "Trust", desc: "Building long-term relationships with clients through honest and reliable service." },
   { icon: "💡", title: "Innovation", desc: "Leveraging modern technology and market insights to deliver the best results." },
   { icon: "🏆", title: "Excellence", desc: "Striving for the highest quality in everything we do, from service to execution." },
-];
-
-const team = [
-  { name: "Muhammad Arslan", role: "CEO & Founder", emoji: "👨‍💼" },
-  { name: "Ayesha Tariq", role: "Head of Sales", emoji: "👩‍💼" },
-  { name: "Hassan Raza", role: "Legal Advisor", emoji: "⚖️" },
-  { name: "Zainab Fatima", role: "Marketing Director", emoji: "📊" },
 ];
 
 export default function AboutPage() {
@@ -115,6 +109,60 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Founder / Owner */}
+      <section className="py-20 bg-brand-cream">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-14">
+            <span className="text-brand-gold font-semibold text-sm uppercase tracking-wider">Leadership</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-brand-green font-heading mt-3 mb-4">Meet Our Founder</h2>
+            <p className="text-brand-text-light max-w-2xl mx-auto">The visionary behind EHN Property Solutions</p>
+          </div>
+          <div className="grid lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+            {/* Founder Info — Left */}
+            <div className="order-2 lg:order-1">
+              <div className="card-3d rounded-2xl p-8 sm:p-10">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-14 h-14 bg-brand-green/10 rounded-2xl flex items-center justify-center">
+                    <svg className="w-7 h-7 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-brand-green font-heading">Haseeb Yawar Jutt</h3>
+                    <p className="text-brand-gold font-semibold text-sm">Founder & CEO</p>
+                  </div>
+                </div>
+                <p className="text-brand-text-light leading-relaxed mb-4">
+                  With over 10 years of experience in the real estate industry, Haseeb Yawar Jutt founded EHN Property Solutions 
+                  with a clear vision — to bring transparency, trust, and professionalism to Pakistan&apos;s property market.
+                </p>
+                <p className="text-brand-text-light leading-relaxed mb-6">
+                  Under his leadership, EHN has grown into one of Lahore&apos;s most trusted real estate firms, 
+                  helping hundreds of families find their dream homes and investors achieve maximum returns.
+                </p>
+                <div className="grid grid-cols-3 gap-4">
+                  {[
+                    { value: "10+", label: "Years Experience" },
+                    { value: "250+", label: "Properties Sold" },
+                    { value: "500+", label: "Happy Clients" },
+                  ].map((stat) => (
+                    <div key={stat.label} className="bg-brand-green/5 rounded-xl p-3 text-center">
+                      <div className="text-xl font-bold text-brand-green font-heading">{stat.value}</div>
+                      <div className="text-xs text-brand-text-light mt-1">{stat.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Founder Photo — Right */}
+            <div className="order-1 lg:order-2">
+              <FounderPhoto />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose Us */}
       <section className="py-20 bg-gradient-to-br from-brand-green via-brand-green-dark to-brand-green">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -133,27 +181,6 @@ export default function AboutPage() {
               <div key={i} className="flex items-start gap-3 glass rounded-xl p-5">
                 <span className="text-brand-gold text-xl shrink-0">✔️</span>
                 <span className="text-white text-sm">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold text-brand-green font-heading mb-3">Meet Our Team</h2>
-            <p className="text-brand-text-light max-w-2xl mx-auto">Dedicated professionals committed to your success</p>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((member) => (
-              <div key={member.name} className="text-center card-3d rounded-2xl p-6 group hover:shadow-3d-hover transition-all duration-200">
-                <div className="w-24 h-24 mx-auto mb-4 bg-gradient-to-br from-brand-green to-brand-green-dark rounded-full flex items-center justify-center text-4xl shadow-lg group-hover:scale-105 transition-fast">
-                  {member.emoji}
-                </div>
-                <h3 className="font-bold text-brand-green group-hover:text-brand-gold transition-fast">{member.name}</h3>
-                <p className="text-brand-text-light text-sm">{member.role}</p>
               </div>
             ))}
           </div>

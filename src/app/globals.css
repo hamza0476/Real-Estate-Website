@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-green: #2d8a5e;
-  --color-brand-green-dark: #1e6b48;
-  --color-brand-green-light: #4ab87a;
+  --color-brand-green: #4a9e72;
+  --color-brand-green-dark: #3a8a60;
+  --color-brand-green-light: #6ab888;
   --color-brand-gold: #d4a853;
   --color-brand-gold-light: #e5c47a;
   --color-brand-gold-dark: #b8923f;
@@ -180,10 +180,6 @@ body {
 .gpu-accelerated {
   transform: translateZ(0);
   will-change: transform;
-}
-
-img {
-  content-visibility: auto;
 }
 
 /* ============================================

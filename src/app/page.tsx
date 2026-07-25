@@ -64,25 +64,7 @@ export default async function HomePage() {
     featuredProperties = featuredData ?? [];
     reviews = reviewsData ?? [];
   } catch {
-    // Database may not be available — fall through to fallback data
-  }
-
-  // Fallback demo data — shown only until real content is added via /admin
-  if (featuredProperties.length === 0) {
-    featuredProperties = [
-      { id: 1, title: "Luxury Villa in DHA Phase 10", location: "DHA Phase 10, Lahore", size: "5 Marla", price: "Rs. 95 Lac", description: "Beautifully designed 5 Marla house with modern architecture, 3 bedrooms, and premium finishes.", imageUrl: "https://images.pexels.com/photos/7031600/pexels-photo-7031600.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", featured: true, propertyType: "residential", createdAt: new Date().toISOString() },
-      { id: 2, title: "Premium Residence in Bahria Town", location: "Bahria Town, Lahore", size: "10 Marla", price: "Rs. 2.25 Crore", description: "Spacious 10 Marla house in Bahria Town with 4 bedrooms, modern kitchen, and landscaped garden.", imageUrl: "https://images.pexels.com/photos/7031594/pexels-photo-7031594.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", featured: true, propertyType: "residential", createdAt: new Date().toISOString() },
-      { id: 3, title: "Grand Estate in Lake City", location: "Lake City, Lahore", size: "1 Kanal", price: "Rs. 4.75 Crore", description: "Magnificent 1 Kanal property with 5 bedrooms, servant quarters, and premium interior design.", imageUrl: "https://images.pexels.com/photos/7031581/pexels-photo-7031581.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", featured: true, propertyType: "residential", createdAt: new Date().toISOString() },
-    ];
-  }
-
-  if (reviews.length === 0) {
-    reviews = [
-      { id: 1, name: "Ahmed Khan", rating: 5, review: "Excellent service! EHN helped me find the perfect home in DHA. The entire process was smooth and professional.", createdAt: new Date().toISOString() },
-      { id: 2, name: "Sara Malik", rating: 5, review: "The entire deal was completed transparently. I highly recommend EHN Property Solutions for anyone looking to invest.", createdAt: new Date().toISOString() },
-      { id: 3, name: "Usman Ali", rating: 4, review: "Great team of professionals. They guided me through every step of the property buying process. Very trustworthy.", createdAt: new Date().toISOString() },
-      { id: 4, name: "Fatima Noor", rating: 5, review: "Sold my property at the best market rate. Their network of buyers is impressive. Thank you EHN!", createdAt: new Date().toISOString() },
-    ];
+    // Database may not be available
   }
 
   return (
